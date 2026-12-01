@@ -43,3 +43,16 @@ HealthKit 集成与上架要求都已基于真实开源项目核对，可直接�
 3. 在 Xcode 的 Target → Signing & Capabilities 里开启 HealthKit。
 4. 按 docs/AppStore上架清单.md 配置 Info.plist 的两个 HealthKit 用途说明。
 5. 真机运行（HealthKit 在模拟器上功能受限，热量/步数读取需真机）。
+
+### 没有 Mac？用 GitHub Actions 免费编译
+
+本项目带 `project.yml`（xcodegen 配置）+ `.github/workflows/build.yml`：push 到 GitHub 后，
+Actions 会用 Apple 的 macOS runner 自动生成工程并编译，几分钟后在网页上看到 ✅ 或完整报错。
+
+```bash
+git remote add origin https://github.com/<你的用户名>/<仓库名>.git
+git push -u origin main
+# 然后打开仓库的 Actions 页看结果
+```
+
+注意：编译配置暂用 Swift 5 模式（支持全部已用特性）；Swift 6 严格并发迁移是后续任务。
