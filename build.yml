@@ -1,0 +1,32 @@
+name: Build iOS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:   # 允许在网页上手动触发
+
+jobs:
+  build:
+    runs-on: macos-15   # Apple 提供的 macOS runner，自带 Xcode 16
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install xcodegen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen
+
+      - name: Build for iOS Simulator
+        run: |
+          xcodebuild build \
+            -scheme TrainingDietApp \
+            -destination 'platform=iOS Simulator,name=iPhone 16' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO
+
+      # 编译失败时，把错误行高亮到日志里方便定位
+      - name: Summarize errors
+        if: failure()
+        run: |
+          echo "::error::编译失败，完整日志见上方 xcodebuild 输出；搜索 'error:' 定位第一个错误。"
