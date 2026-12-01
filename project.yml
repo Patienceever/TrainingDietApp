@@ -1,0 +1,31 @@
+# xcodegen 配置：把 项目骨架/ 下的 Swift 文件组装成可编译的 Xcode 工程。
+# 用途：本机（Windows）无法编译 iOS 代码，交给 GitHub Actions 的 macOS runner 编译。
+# 每次 push 后自动生成工程并编译，报错会直接显示在 Actions 日志里。
+# 本地有 Mac 时可安装 xcodegen（brew install xcodegen）后执行 `xcodegen` 生成同样工程。
+name: TrainingDietApp
+options:
+  bundleIdPrefix: com.patienceever
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  base:
+    # 先用 Swift 5 编译模式跑通（支持 @Observable / SwiftData / 宏等全部已用特性）。
+    # Swift 6 严格并发模式（如 Timer 回调的 @Sendable 约束）列为后续迁移任务，勿直接改这里。
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+targets:
+  TrainingDietApp:
+    type: application
+    platform: iOS
+    sources:
+      - path: 项目骨架/TrainingDietApp
+    info:
+      path: 项目骨架/TrainingDietApp/Info.plist
+      properties:
+        CFBundleName: TrainingDietApp
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        # 缺这两个 key，请求健康授权时 App 会直接崩溃（上架清单第一条）
+        NSHealthShareUsageDescription: 用于读取你的步数、活动消耗和体重，来计算每日热量目标与运动进展。
+        NSHealthUpdateUsageDescription: 用于将你在本 App 记录的饮食热量、体重和训练写入「健康」App，保持数据同步。

@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+*.xcuserdata
+xcuserdata/
+*.xcworkspace/xcuserdata/
+.swiftpm/
+
+# xcodegen 生成的工程文件（CI 每次重新生成；本地生成后也不用提交）
+*.xcodeproj/
+!*.xcodeproj/project.pbxproj.keep
+
+# 生成的 Info.plist（由 project.yml 生成）
+项目骨架/TrainingDietApp/Info.plist
+
+# 编辑器
+.idea/
+.vscode/
